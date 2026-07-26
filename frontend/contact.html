@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Wagh — Contact</title>
+  <meta name="description" content="Contact Mansi Wagh for engineering roles, internships, research collaborations, freelance projects, and partnerships." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      padding: 40px 0 80px;
+    }
+
+    .form-header {
+      margin-bottom: 24px;
+    }
+
+    .form-header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .form-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .info-section h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .info-section p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin: 0 0 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .contact-row-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.12);
+      color: var(--violet-light);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      flex-shrink: 0;
+    }
+
+    .contact-row-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .contact-row-details strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .contact-row-details span, .contact-row-details a {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .contact-row-details a:hover {
+      color: var(--violet-light);
+    }
+
+    .success-box {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-prompt">&gt;_</span>
+        <span class="logo-name">mansi.wagh</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="contact-layout">
+      <!-- Form Card -->
+      <section class="card" id="form-card">
+        <div class="form-header">
+          <h1>Let's Connect</h1>
+          <p>Whether you have an open engineering role, a research project, an internship opportunity, or a freelance inquiry — feel free to send a message.</p>
+        </div>
+
+        <form action="https://formsubmit.co/mansinwagh.100@gmail.com" method="POST" id="contact-form" novalidate>
+          <input type="hidden" name="_subject" value="Portfolio Contact Form - Mansi Wagh">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input class="input-control" id="name" name="name" type="text" placeholder="e.g. Alex Morgan" required />
+            <span class="mono" id="name-error" style="color:#ef4444; font-size:12px; display:block; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input class="input-control" id="email" name="email" type="email" placeholder="alex@company.com" required />
+            <span class="mono" id="email-error" style="color:#ef4444; font-size:12px; display:block; margin-top:4px;"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Opportunity Type</label>
+            <input class="input-control" id="topic" name="opportunity_type" type="text" placeholder="Full-time / Internship / Research / Freelance / Collaboration" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea class="input-control" id="message" name="message" placeholder="Tell me a bit about your project or role requirements..." required></textarea>
+            <span class="mono" id="message-error" style="color:#ef4444; font-size:12px; display:block; margin-top:4px;"></span>
+          </div>
+
+          <button class="btn btn-primary" id="submit-btn" type="submit" style="width:100%; margin-top:10px;">
+            Send Message
+            <span class="btn-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13">
+                <path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06z"/>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Info Card -->
+      <aside class="card info-section">
+        <h2>Direct Details</h2>
+        <p>I am open to discuss internships, research collaborations, freelance software projects, and full-time AI/ML engineering roles.</p>
+
+        <div class="divider"></div>
+
+        <div class="contact-row">
+          <div class="contact-row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <div class="contact-row-details">
+            <strong>Mansi Wagh</strong>
+            <span>AI & Data Science Engineer</span>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="contact-row-details">
+            <strong>Email</strong>
+            <a href="mailto:mansinwagh.100@gmail.com">mansinwagh.100@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <div class="contact-row-details">
+            <strong>GitHub</strong>
+            <a href="https://github.com/mansi-wagh" target="_blank" rel="noreferrer">github.com/mansi-wagh</a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.78a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>
+          </div>
+          <div class="contact-row-details">
+            <strong>LinkedIn</strong>
+            <a href="https://linkedin.com/in/mansi-wagh06" target="_blank" rel="noreferrer">linkedin.com/in/mansi-wagh06</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      &copy; 2026 Mansi Wagh &middot; AI &amp; Data Science Engineer &middot; All Rights Reserved
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector('#contact-form');
+    const nameInput = document.querySelector('#name');
+    const emailInput = document.querySelector('#email');
+    const messageInput = document.querySelector('#message');
+    const topicInput = document.querySelector('#topic');
+    const submitBtn = document.querySelector('#submit-btn');
+
+    function setError(input, errId, msg) {
+      document.querySelector(errId).textContent = msg;
+      input.style.borderColor = msg ? '#ef4444' : 'var(--border)';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      let valid = true;
+
+      if (!nameInput.value.trim()) {
+        setError(nameInput, '#name-error', 'Please enter your name');
+        valid = false;
+      } else {
+        setError(nameInput, '#name-error', '');
+      }
+
+      if (!/^\S+@\S+\.\S+$/.test(emailInput.value.trim())) {
+        setError(emailInput, '#email-error', 'Please enter a valid email address');
+        valid = false;
+      } else {
+        setError(emailInput, '#email-error', '');
+      }
+
+      if (messageInput.value.trim().length < 10) {
+        setError(messageInput, '#message-error', 'Message should be at least 10 characters long');
+        valid = false;
+      } else {
+        setError(messageInput, '#message-error', '');
+      }
+
+      if (valid) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Message...';
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/mansinwagh.100@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: nameInput.value.trim(),
+              email: emailInput.value.trim(),
+              opportunity_type: topicInput ? topicInput.value.trim() : 'General Inquiry',
+              message: messageInput.value.trim(),
+              _subject: 'New Portfolio Message for Mansi Wagh'
+            })
+          });
+
+          if (response.ok) {
+            document.querySelector('#form-card').innerHTML = `
+              <div class="success-box" style="text-align:center; padding: 40px 20px;">
+                <div class="success-icon" style="width:60px; height:60px; border-radius:50%; background:rgba(16,185,129,0.15); color:#10b981; display:grid; place-items:center; font-size:30px; margin: 0 auto 20px; border: 1px solid rgba(16,185,129,0.3);">✓</div>
+                <h2 style="margin:0 0 10px; font-size:24px; color: var(--text-primary);">Message Sent Directly to Mansi!</h2>
+                <p style="color:var(--text-secondary); font-size:15px; max-width:440px; margin:0 auto; line-height:1.6;">Thank you for reaching out, <strong>${nameInput.value.trim()}</strong>. Your email has been delivered to mansinwagh.100@gmail.com and I will reply to you shortly!</p>
+              </div>
+            `;
+          } else {
+            // Fallback to standard form submit
+            form.submit();
+          }
+        } catch (err) {
+          // Fallback direct submit if fetch is blocked
+          form.submit();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
