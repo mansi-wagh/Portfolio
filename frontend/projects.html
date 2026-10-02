@@ -208,8 +208,8 @@
     /* ── PROJECT CARDS GRID ── */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 28px;
       padding-bottom: 80px;
     }
 
@@ -230,7 +230,7 @@
     }
 
     .project-preview {
-      height: 190px;
+      height: 220px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -249,7 +249,7 @@
       object-fit: cover;
       object-position: center top;
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-      filter: brightness(0.65) contrast(1.05);
+      filter: brightness(0.78) contrast(1.03);
     }
 
     .project-card:hover .project-preview-img {
@@ -260,7 +260,7 @@
     .project-preview-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(9, 9, 14, 0.15) 0%, rgba(9, 9, 14, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(9, 9, 14, 0.02) 0%, rgba(9, 9, 14, 0.78) 100%);
       z-index: 1;
     }
 

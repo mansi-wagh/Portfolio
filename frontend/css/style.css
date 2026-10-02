@@ -129,10 +129,9 @@ body {
 
 .gradient-text-shimmer {
   background: linear-gradient(90deg, #f3f4f6 0%, #a78bfa 50%, #6366f1 100%);
-  background-size: 200% auto;
+  background-size: 100% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: textShimmer 4s ease infinite;
 }
 
 .typing-cursor {
@@ -358,9 +357,7 @@ main {
   background-clip: text;
   color: transparent;
   text-shadow: 0 0 45px rgba(139, 92, 246, 0.28);
-  animation: 
-    heroReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) both,
-    heroFloat 6s 1.2s ease-in-out infinite;
+  animation: heroReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes heroReveal {
@@ -1126,5 +1123,14 @@ footer {
   .skill-card {
     padding: 12px 8px;
     font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

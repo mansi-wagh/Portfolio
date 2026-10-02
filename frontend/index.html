@@ -56,7 +56,7 @@
           <h1 class="hero-name gradient-text-shimmer">Mansi Wagh</h1>
         </div>
         <div class="hero-subtitle">
-          <span id="hero-typing-text">AI & Data Science Engineer</span><span class="typing-cursor"></span>
+          <span>AI &amp; Data Science Engineer</span>
         </div>
 
         <div class="tagline">
@@ -65,7 +65,7 @@
 
         <!-- Hero Actions -->
         <div class="hero-actions">
-          <a class="btn btn-primary" href="Files/Mansi_Resume_.pdf" download="Mansi_Wagh_Resume.pdf">
+          <a class="btn btn-primary" href="Files/Mansi_resume_.pdf" download="Mansi_Wagh_Resume.pdf">
             Download CV
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 16 16" width="13" height="13">
@@ -410,48 +410,5 @@
     </div>
   </footer>
 
-  <script>
-    // Hero Subtitle Typewriter Loop
-    const roles = [
-      "AI & Data Science Engineer",
-      "Generative AI Practitioner",
-      "Full Stack & ML Developer",
-      "Quantum Image Research Intern"
-    ];
-    let roleIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    const typingElement = document.querySelector('#hero-typing-text');
-
-    function typeRole() {
-      if (!typingElement) return;
-      const currentRole = roles[roleIdx];
-
-      if (isDeleting) {
-        typingElement.textContent = currentRole.substring(0, charIdx - 1);
-        charIdx--;
-      } else {
-        typingElement.textContent = currentRole.substring(0, charIdx + 1);
-        charIdx++;
-      }
-
-      let speed = isDeleting ? 40 : 80;
-
-      if (!isDeleting && charIdx === currentRole.length) {
-        speed = 2200; // Pause at end of phrase
-        isDeleting = true;
-      } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        speed = 400; // Pause before typing next phrase
-      }
-
-      setTimeout(typeRole, speed);
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(typeRole, 600);
-    });
-  </script>
 </body>
 </html>
