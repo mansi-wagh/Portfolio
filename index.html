@@ -40,6 +40,7 @@ nav,#hero>h1,#hero>p:not(#hi),#hero>.btn{opacity:0;transition:opacity .7s}body.g
 <section id="work"><small>SELECTED WORK</small><h2 id="wh">Things I’ve made.</h2><div id="grid"></div><div class="sheet" style="margin-top:56px"><h4>Smaller &amp; learning projects</h4><ul><li><b><a href="https://github.com/mansi-wagh/GPT-4_Tokenizer" target="_blank" rel="noopener">GPT-4 Style Tokenizer ↗</a></b><span>Training, encoding and decoding, compared with tiktoken. Python, Jupyter.</span></li><li><b><a href="https://github.com/mansi-wagh/Camerabooth" target="_blank" rel="noopener">CameraBooth ↗</a></b><span>Browser photo booth with filters and a 3-photo strip. Canvas API.</span></li><li><b><a href="https://github.com/mansi-wagh/swasthya_hospital_website" target="_blank" rel="noopener">Swasthya Hospital Website ↗</a></b><span>Doctors, departments, facilities and insurance. HTML, CSS, JS.</span></li><li><b><a href="https://github.com/mansi-wagh/ARVAT" target="_blank" rel="noopener">ARVAT ↗</a></b><span>Fitness, meditation, nutrition and mood pages. HTML, CSS, JS.</span></li><li><b><a href="https://github.com/mansi-wagh/RNN" target="_blank" rel="noopener">Temperature Forecasting ↗</a></b><span>Predicts the next value from the past 100 days. TensorFlow GRU.</span></li><li><b><a href="https://github.com/mansi-wagh/Study_Material" target="_blank" rel="noopener">Study Trackers ↗</a></b><span>DSA, system design and AI security progress, saved in the browser.</span></li></ul></div></section>
 <section id="contact" style="text-align:center;padding-bottom:200px"><small>CONTACT</small><h2>Let’s make something people want to touch.</h2><br><br><a class="btn" id="mail">say hi to mansi</a><p class="c" style="font-size:28px;margin-top:130px"><a href="https://github.com/mansi-wagh">@mansi-wagh</a> · <a id="em"></a> · <a id="li" target="_blank" rel="noopener">LinkedIn</a></p><form id="form"><input id="who" name="name" placeholder="your name" aria-label="Your name" required><input id="from" name="email" type="email" placeholder="your email" aria-label="Your email" required><textarea name="message" id="msg" rows="4" required placeholder="write me a message…" aria-label="Your message"></textarea><button class="btn">send message ↗</button><p id="sent" role="status"></p></form></section>
 <small style="text-align:center;padding:20px">© mansi · written by hand · scroll back up, the pen rewinds ↑</small>
+<small id="visits" style="display:block;text-align:center;padding:0 20px 20px" hidden></small>
 <button id="replay">✎ watch the pen write</button><div id="seal" aria-hidden="true"></div><dialog id="pj" aria-labelledby="pt"></dialog><button id="skip">skip intro ⏭</button><svg id="ink" aria-hidden="true"></svg>
 <svg id="pen" aria-hidden="true" width="1" height="1"><g id="nib"><g transform="translate(-22 -300) scale(1)">
 <defs><linearGradient id="nv"><stop stop-color="#0b1030"/><stop offset=".33" stop-color="#4a5ba8"/><stop offset="1" stop-color="#0b1030"/></linearGradient><linearGradient id="st"><stop stop-color="#eee"/><stop offset="1" stop-color="#777"/></linearGradient></defs>
@@ -126,4 +127,24 @@ else{if(Date.now()-dip>1200&&!prev&&!(scrollY<2&&Date.now()-hover<2000))scrollDr
 movePen();requestAnimationFrame(frame)}
 history.scrollRestoration='manual';scrollTo(0,0);$('#replay').onclick=()=>{still=false;skipped=false;scrollTo({top:0,behavior:'instant'});done=[0,0,0,0];wg.clearRect(0,0,760,300);wordInk=INK;P.forEach(c=>{c.draw(0);c.p=0});v=0;intro=0;t0=undefined;$('#pen').style.display=''};$('#liq').setAttribute('fill',INK);$('#pen').style.display=still?'none':'';
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(()=>{size();build();requestAnimationFrame(frame);let T;addEventListener('resize',()=>{clearTimeout(T);T=setTimeout(()=>{size();build()},150)})});
-</script></body></html>
+</script><script>
+// Visit counter: counts once per browser tab session, only on the live site.
+(async()=>{
+  if(location.protocol!=='https:')return;
+  const API='https://abacus.jasoncameron.dev',KEY='mansi-wagh-portfolio/visits';
+  let seen=false;try{seen=!!sessionStorage.visited}catch(e){}
+  try{
+    const r=await fetch(`${API}/${seen?'get':'hit'}/${KEY}`);
+    if(!r.ok)return;
+    const {value}=await r.json();
+    try{sessionStorage.visited='1'}catch(e){}
+    const el=document.getElementById('visits');
+    el.textContent=`👀 ${value.toLocaleString('en-IN')} ${value===1?'visit':'visits'} since 1 Jan 2027`;
+    el.hidden=false;
+  }catch(e){}
+})();
+</script>
+<!-- Vercel Web Analytics: private stats in your Vercel dashboard -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body></html>
